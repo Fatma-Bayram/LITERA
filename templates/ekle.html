@@ -22,13 +22,19 @@
         <p>Önerini bizimle paylaş.</p>
 
         <label for="bookName">Kitap adı</label>
-        <input id="bookName" name="kitap_adi" type="text" placeholder="Örn. Küçük Prens" required>
+        <input id="bookName" name="kitap_adi" type="text"
+               placeholder="Örn. Küçük Prens"
+               minlength="2" maxlength="100" required>
 
         <label for="authorName">Yazarın adı</label>
-        <input id="authorName" name="yazar" type="text" placeholder="Yazarın tam adı" required>
+        <input id="authorName" name="yazar" type="text"
+               placeholder="Yazarın tam adı"
+               minlength="2" maxlength="80" required>
 
         <label for="pageCount">Sayfa sayısı</label>
-        <input id="pageCount" name="sayfa_sayisi" type="number" min="1" placeholder="Örn. 320" required>
+        <input id="pageCount" name="sayfa_sayisi" type="number"
+               min="1" max="10000"
+               placeholder="Örn. 320" required>
 
         <label for="category">Kitap kategorisi</label>
         <select id="category" name="kategori" required>
@@ -44,9 +50,17 @@
         </select>
 
         <label for="thoughts">Kitap hakkındaki düşüncelerin</label>
-        <textarea id="thoughts" name="dusunceler" rows="5" placeholder="Bu kitabı neden öneriyorsun?" required></textarea>
+        <textarea id="thoughts" name="dusunceler" rows="5"
+                  minlength="10" maxlength="1000"
+                  placeholder="Bu kitabı neden öneriyorsun?"
+                  required></textarea>
 
-        <button type="submit" class="primary-button full-button">Önerimi Paylaş ✦</button>
+        <small>Kitap hakkındaki düşüncelerin en az 10 karakter olmalıdır.</small>
+
+        <button type="submit" class="primary-button full-button">
+            Önerimi Paylaş ✦
+        </button>
+
         <p id="formMessage" role="status"></p>
     </form>
 </section>
