@@ -1,8 +1,10 @@
+
 document.addEventListener("DOMContentLoaded", () => {
     const bookGrid = document.getElementById("bookGrid");
     const featuredBooks = document.getElementById("featuredBooks");
     const totalBooks = document.getElementById("totalBooks");
     const searchInput = document.getElementById("bookSearch");
+    const genreFilter = document.getElementById("genreFilter");
     const clearButton = document.getElementById("clearSearch");
     const resultCount = document.getElementById("resultCount");
     const emptyMessage = document.getElementById("emptyMessage");
@@ -25,15 +27,11 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             const response = await fetch("/api/kitaplar");
 
-            if (!response.ok) {
-                throw new Error("Kitaplar alınamadı.");
-            }
+            if (!response.ok) throw new Error("Kitaplar alınamadı.");
 
             books = await response.json();
 
-            if (totalBooks) {
-                totalBooks.textContent = books.length;
-            }
+            if (totalBooks) totalBooks.textContent = books.length;
 
             showBooks(books);
             showFeaturedBooks();
@@ -41,8 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error(error);
 
             if (bookGrid) {
-                bookGrid.innerHTML =
-                    "<p>Kitaplar yüklenirken bir sorun oluştu.</p>";
+                bookGrid.innerHTML = "<p>Kitaplar yüklenirken bir sorun oluştu.</p>";
             }
         }
     }
@@ -51,36 +48,44 @@ document.addEventListener("DOMContentLoaded", () => {
         return `
             <article class="book-card">
                 <div class="book-cover">📖</div>
-
-                <span class="category-tag">
-                    ${escapeHTML(book.kategori)}
-                </span>
-
+                <span class="category-tag">${escapeHTML(book.kategori)}</span>
                 <h3>${escapeHTML(book.kitap_adi)}</h3>
-
-                <p class="book-author">
-                    ${escapeHTML(book.yazar)}
-                </p>
-
-                <p class="book-meta">
-                    📄 ${escapeHTML(book.sayfa_sayisi)} sayfa
-                </p>
-
-                <p class="book-thoughts">
-                    ${escapeHTML(book.dusunceler)}
-                </p>
-
+                <p class="book-author">${escapeHTML(book.yazar)}</p>
+                <p class="book-meta">📄 ${escapeHTML(book.sayfa_sayisi)} sayfa</p>
+                <p class="book-thoughts">${escapeHTML(book.dusunceler)}</p>
                 ${
                     showDelete
-                    ? `<button class="delete-button"
-                        data-delete-id="${Number(book.id)}"
-                        type="button">
-                        🗑️ Kitabı Sil
-                       </button>`
+                    ? `<button class="delete-button" data-delete-id="${Number(book.id)}" type="button">🗑️ Kitabı Sil</button>`
                     : ""
                 }
             </article>
         `;
+    }
+
+    // Arama ve tür filtresini birlikte uygular.
+    function filterBooks() {
+        const query = searchInput
+            ? searchInput.value.trim().toLocaleLowerCase("tr-TR")
+            : "";
+
+        const selectedGenre = genreFilter
+            ? genreFilter.value.trim().toLocaleLowerCase("tr-TR")
+            : "";
+
+        const filteredBooks = books.filter(book => {
+            const name = String(book.kitap_adi || "")
+                .toLocaleLowerCase("tr-TR");
+
+            const genre = String(book.kategori || "")
+                .toLocaleLowerCase("tr-TR");
+
+            const matchesName = name.includes(query);
+            const matchesGenre = !selectedGenre || genre.includes(selectedGenre);
+
+            return matchesName && matchesGenre;
+        });
+
+        showBooks(filteredBooks);
     }
 
     function showBooks(list) {
@@ -91,13 +96,11 @@ document.addEventListener("DOMContentLoaded", () => {
             .join("");
 
         if (resultCount) {
-            resultCount.textContent =
-                `${list.length} kitap bulundu.`;
+            resultCount.textContent = `${list.length} kitap bulundu.`;
         }
 
         if (emptyMessage) {
-            emptyMessage.style.display =
-                list.length === 0 ? "block" : "none";
+            emptyMessage.style.display = list.length === 0 ? "block" : "none";
         }
     }
 
@@ -110,44 +113,36 @@ document.addEventListener("DOMContentLoaded", () => {
             .join("");
     }
 
-    // Kitap arama: yalnızca kitap adına göre filtreleme.
     if (searchInput) {
-        searchInput.addEventListener("input", () => {
-            const query = searchInput.value.trim().toLocaleLowerCase("tr-TR");
-
-            const filteredBooks = books.filter(book =>
-                book.kitap_adi
-                    .toLocaleLowerCase("tr-TR")
-                    .includes(query)
-            );
-
-            showBooks(filteredBooks);
-        });
+        searchInput.addEventListener("input", filterBooks);
     }
 
-    // Arama alanını temizleme.
+    if (genreFilter) {
+        genreFilter.addEventListener("change", filterBooks);
+    }
+
     if (clearButton) {
         clearButton.addEventListener("click", () => {
-            searchInput.value = "";
-            showBooks(books);
-            searchInput.focus();
+            if (searchInput) searchInput.value = "";
+            if (genreFilter) genreFilter.value = "";
+
+            filterBooks();
+
+            if (searchInput) searchInput.focus();
         });
     }
 
-    // Kitap silme işlemi.
+    // Kitap silme
     if (bookGrid) {
         bookGrid.addEventListener("click", async event => {
             const deleteButton = event.target.closest("[data-delete-id]");
-
             if (!deleteButton) return;
 
             const bookId = deleteButton.dataset.deleteId;
 
-            const approved = window.confirm(
-                "Bu kitabı silmek istediğine emin misin?"
-            );
-
-            if (!approved) return;
+            if (!window.confirm("Bu kitabı silmek istediğine emin misin?")) {
+                return;
+            }
 
             try {
                 const response = await fetch(`/api/kitaplar/${bookId}`, {
@@ -161,18 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
                 await getBooks();
-
-                if (searchInput) {
-                    const query = searchInput.value
-                        .trim()
-                        .toLocaleLowerCase("tr-TR");
-
-                    showBooks(books.filter(book =>
-                        book.kitap_adi
-                            .toLocaleLowerCase("tr-TR")
-                            .includes(query)
-                    ));
-                }
+                filterBooks();
 
                 alert("Kitap başarıyla silindi.");
             } catch (error) {
@@ -181,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Yeni kitap ekleme işlemi.
+    // Yeni kitap ekleme
     if (bookForm) {
         bookForm.addEventListener("submit", async event => {
             event.preventDefault();
@@ -214,9 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     throw new Error(result.error || "Kitap eklenemedi.");
                 }
 
-                formMessage.textContent =
-                    "Kitabın başarıyla eklendi! 📚";
-
+                formMessage.textContent = "Kitabın başarıyla eklendi! 📚";
                 formMessage.style.color = "green";
 
                 bookForm.reset();
