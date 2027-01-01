@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LİTERA{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <div class="background-glow"></div>
+
+    <nav class="navbar">
+        <a href="/" class="logo">LİTERA<span>.</span></a>
+
+        <div class="nav-links">
+            <a href="/">Ana Sayfa</a>
+            <a href="/kitaplar">Kitaplar</a>
+            <a href="/ekle">Kitap Öner</a>
+            <a href="/hakkinda">Hakkımızda</a>
+        </div>
+
+        <a href="/ekle" class="nav-button">Önerini Paylaş ↗</a>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <h2>LİTERA<span>.</span></h2>
+        <p>Her kitap yeni bir dünya, her sayfa yeni bir yolculuk.</p>
+        <p>© 2027 LİTERA | Kitap severlerin buluşma noktası.</p>
+    </footer>
+</body>
+</html>

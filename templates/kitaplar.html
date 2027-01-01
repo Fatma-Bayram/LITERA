@@ -1,0 +1,25 @@
+
+{% extends "base.html" %}
+{% block title %}Kitaplar | LİTERA{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <span class="eyebrow">✦ KEŞFET & İLHAM AL</span>
+    <h1>Kitap <em>koleksiyonumuz.</em></h1>
+    <p>Kitap severlerin önerdiği birbirinden güzel eserler.</p>
+</section>
+
+<section class="section library-section">
+    <div class="search-panel">
+        <div class="search-box">
+            <span>⌕</span>
+            <input type="text" id="bookSearch" placeholder="Kitap adıyla ara..." aria-label="Kitap ara">
+        </div>
+        <span id="resultCount">0 kitap</span>
+        <button id="clearSearch" class="secondary-button">Temizle</button>
+    </div>
+
+    <div id="bookGrid" class="book-grid"></div>
+    <p id="emptyMessage" class="empty-message" hidden>Bu isimde bir kitap bulamadık. Başka bir kitap ara.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+{% block title %}Kitap Öner | LİTERA{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <span class="eyebrow">✦ HİKÂYENİ PAYLAŞ</span>
+    <h1>Bir kitap <em>öner.</em></h1>
+    <p>Sevdiğin bir kitabı başkalarının da keşfetmesine yardımcı ol.</p>
+</section>
+
+<section class="form-section">
+    <div class="form-decoration">
+        <span>✦</span>
+        <h2>Her öneri<br>bir keşiftir.</h2>
+        <p>Senin için özel olan kitap, başka biri için de unutulmaz olabilir.</p>
+        <div class="decoration-book">📚</div>
+    </div>
+
+    <form id="bookForm" class="book-form">
+        <h2>Kitap bilgileri</h2>
+        <p>Önerini bizimle paylaş.</p>
+
+        <label for="bookName">Kitap adı</label>
+        <input id="bookName" name="kitap_adi" type="text" placeholder="Örn. Küçük Prens" required>
+
+        <label for="authorName">Yazarın adı</label>
+        <input id="authorName" name="yazar" type="text" placeholder="Yazarın tam adı" required>
+
+        <label for="pageCount">Sayfa sayısı</label>
+        <input id="pageCount" name="sayfa_sayisi" type="number" min="1" placeholder="Örn. 320" required>
+
+        <label for="category">Kitap kategorisi</label>
+        <select id="category" name="kategori" required>
+            <option value="">Kategori seç</option>
+            <option>Roman</option>
+            <option>Klasik</option>
+            <option>Bilim Kurgu</option>
+            <option>Fantastik</option>
+            <option>Polisiye</option>
+            <option>Psikoloji</option>
+            <option>Kişisel Gelişim</option>
+            <option>Diğer</option>
+        </select>
+
+        <label for="thoughts">Kitap hakkındaki düşüncelerin</label>
+        <textarea id="thoughts" name="dusunceler" rows="5" placeholder="Bu kitabı neden öneriyorsun?" required></textarea>
+
+        <button type="submit" class="primary-button full-button">Önerimi Paylaş ✦</button>
+        <p id="formMessage" role="status"></p>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+{% block title %}LİTERA | Her Kitap Yeni Bir Dünya{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">✦ EDEBİYATIN BÜYÜLÜ DÜNYASI</span>
+        <h1>Her kitapta<br> <em>yeni bir dünya.</em></h1>
+        <p>
+            Bazen bir kitap bütün dünyanı değiştirir.
+            Yeni hikâyeler keşfet, sevdiğin kitapları paylaş
+            ve edebiyatın büyüsüne kapıl.
+        </p>
+        <div class="hero-actions">
+            <a href="/kitaplar" class="primary-button">Kitapları Keşfet ↗</a>
+            <a href="/ekle" class="secondary-button">Kitap Öner</a>
+        </div>
+        <div class="hero-stats">
+            <div><strong id="totalBooks">0</strong><span>Kitap önerisi</span></div>
+            <div><strong>∞</strong><span>Yeni dünyalar</span></div>
+            <div><strong>♥</strong><span>Kitap sevgisi</span></div>
+        </div>
+    </div>
+
+    <div class="hero-art">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="floating-book book-one">📕</div>
+        <div class="floating-book book-two">📗</div>
+        <div class="floating-book book-three">📙</div>
+        <div class="hero-circle">
+            <span>✦</span>
+            <h2>READ<br>MORE.</h2>
+            <p>LIVE MORE.</p>
+        </div>
+    </div>
+</section>
+
+<section class="featured section">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">✦ OKUMA YOLCULUĞUN</span>
+            <h2>Kitapların <em>büyüsünü</em> keşfet.</h2>
+        </div>
+        <a href="/kitaplar" class="text-link">Tüm kitaplar →</a>
+    </div>
+
+    <div id="featuredBooks" class="book-grid"></div>
+</section>
+
+<section class="quote-section">
+    <span>❝</span>
+    <h2>Bir kitap, binlerce hayat demektir.</h2>
+    <p>Yeni bir hikâyeye başlamak için doğru yerdesin.</p>
+</section>
+{% endblock %}
